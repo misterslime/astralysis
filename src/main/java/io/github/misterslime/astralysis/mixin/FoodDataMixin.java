@@ -1,9 +1,12 @@
 package io.github.misterslime.astralysis.mixin;
 
 import io.github.misterslime.astralysis.AstralysisAttributes;
+import net.minecraft.client.entity.ClientAvatarEntity;
+import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
+import net.minecraft.world.entity.Avatar;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodData;
 import net.minecraft.world.level.gamerules.GameRules;
@@ -29,11 +32,6 @@ public class FoodDataMixin {
 
 	@Shadow
 	private float exhaustionLevel;
-
-	@Inject(method = "hasEnoughFood", at = @At("RETURN"), cancellable = true)
-	private void alwaysSprint(CallbackInfoReturnable<Boolean> cir) {
-		cir.setReturnValue(true);
-	}
 
 	@Inject(method = "tick", at = @At("HEAD"), cancellable = true)
 	private void alwaysRegen(ServerPlayer player, CallbackInfo ci) {
