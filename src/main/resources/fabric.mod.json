@@ -32,6 +32,7 @@
 			"io.github.misterslime.astralysis.Astralysis"
 		],
 		"client": [
+			"io.github.misterslime.astralysis.client.AstralysisClient"
 		]
 	}
 }
