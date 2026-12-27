@@ -1,9 +1,13 @@
 package io.github.misterslime.astralysis.mixin;
 
-import io.github.misterslime.astralysis.Astralysis;
 import io.github.misterslime.astralysis.AstralysisAttributes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.food.FoodProperties;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -23,6 +27,15 @@ public class PlayerMixin {
 
 		if (player.getAttributeValue(AstralysisAttributes.ASTRALYSIS) != 0.0F) {
 			cir.setReturnValue(false);
+		}
+	}
+
+	@Inject(method = "killedEntity", at = @At("HEAD"))
+	private void onKillEntity(ServerLevel level, LivingEntity entity, DamageSource source, CallbackInfoReturnable<Boolean> cir) {
+		Player player = (Player)(Object)this;
+
+		if (player.getAttributeValue(AstralysisAttributes.ASTRALYSIS) != 0.0F) {
+			player.getFoodData().eat(4, 0.5F);
 		}
 	}
 }
