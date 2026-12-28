@@ -1,11 +1,16 @@
 package io.github.misterslime.astralysis.client;
 
 import io.github.misterslime.astralysis.Astralysis;
+import io.github.misterslime.astralysis.client.entity.MiniGolemEntityRenderer;
+import io.github.misterslime.astralysis.client.registry.ModEntityModelLayers;
 import io.github.misterslime.astralysis.registry.AstralysisAttributes;
+import io.github.misterslime.astralysis.registry.ModEntityTypes;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -44,5 +49,9 @@ public class AstralysisClient implements ClientModInitializer {
 			graphics.textWithBackdrop(Minecraft.getInstance().font, text, -width / 2, -8, width, color);
 			graphics.pose().popMatrix();
 		});
+
+		ModEntityModelLayers.registerModelLayers();
+
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntityTypes.MINI_GOLEM, MiniGolemEntityRenderer::new);
 	}
 }

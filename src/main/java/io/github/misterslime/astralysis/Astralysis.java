@@ -1,5 +1,6 @@
 package io.github.misterslime.astralysis;
 
+import io.github.misterslime.astralysis.registry.ModEntityTypes;
 import net.fabricmc.api.ModInitializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -11,5 +12,6 @@ public class Astralysis implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		//LOGGER.info("[Mod ID] pretty pink princess ponies prancing perpendicular");
+		ModEntityTypes.initialize();
 	}
 }
