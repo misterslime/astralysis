@@ -1,13 +1,9 @@
 package io.github.misterslime.astralysis.mixin;
 
-import io.github.misterslime.astralysis.AstralysisAttributes;
-import net.minecraft.client.entity.ClientAvatarEntity;
-import net.minecraft.client.player.AbstractClientPlayer;
+import io.github.misterslime.astralysis.registry.AstralysisAttributes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
-import net.minecraft.world.entity.Avatar;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodData;
 import net.minecraft.world.level.gamerules.GameRules;
 import org.spongepowered.asm.mixin.Mixin;
@@ -16,7 +12,6 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(FoodData.class)
 public class FoodDataMixin {

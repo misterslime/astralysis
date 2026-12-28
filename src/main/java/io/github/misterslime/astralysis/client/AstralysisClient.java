@@ -1,7 +1,7 @@
 package io.github.misterslime.astralysis.client;
 
 import io.github.misterslime.astralysis.Astralysis;
-import io.github.misterslime.astralysis.AstralysisAttributes;
+import io.github.misterslime.astralysis.registry.AstralysisAttributes;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;

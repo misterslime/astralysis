@@ -1,6 +1,6 @@
 package io.github.misterslime.astralysis.mixin;
 
-import io.github.misterslime.astralysis.AstralysisAttributes;
+import io.github.misterslime.astralysis.registry.AstralysisAttributes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;

@@ -1,5 +1,6 @@
-package io.github.misterslime.astralysis;
+package io.github.misterslime.astralysis.registry;
 
+import io.github.misterslime.astralysis.Astralysis;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
