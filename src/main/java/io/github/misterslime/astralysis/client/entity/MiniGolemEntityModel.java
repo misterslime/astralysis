@@ -8,8 +8,8 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.util.Mth;
+import org.jspecify.annotations.NonNull;
 
 public class MiniGolemEntityModel extends EntityModel<MiniGolemEntityRenderState> {
 	private final ModelPart head;
@@ -56,7 +56,8 @@ public class MiniGolemEntityModel extends EntityModel<MiniGolemEntityRenderState
 		return LayerDefinition.create(modelData, 64, 32);
 	}
 
-	public void setupAnim(MiniGolemEntityRenderState state) {
+	@Override
+	public void setupAnim(@NonNull MiniGolemEntityRenderState state) {
 		super.setupAnim(state);
 
 		this.head.xRot = state.xRot * Mth.DEG_TO_RAD;

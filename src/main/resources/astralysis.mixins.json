@@ -5,10 +5,12 @@
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
 		"FoodDataMixin",
-		"PlayerMixin"
+		"PlayerMixin",
+		"WalkAnimationStateAccessor"
 	],
 	"client": [
-		"client.EntityRenderDispatcherMixin"
+		"client.EntityRenderDispatcherMixin",
+		"client.LevelExtractorMixin"
 	],
 	"server": [
 	],

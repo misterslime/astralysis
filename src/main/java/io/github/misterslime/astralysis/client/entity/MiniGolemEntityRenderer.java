@@ -6,6 +6,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
+import org.jspecify.annotations.NonNull;
 
 public class MiniGolemEntityRenderer extends LivingEntityRenderer<LivingEntity, MiniGolemEntityRenderState, MiniGolemEntityModel> {
 	private static final Identifier TEXTURE =  Identifier.fromNamespaceAndPath(Astralysis.ID, "textures/entity/mini_golem.png");
@@ -15,12 +16,12 @@ public class MiniGolemEntityRenderer extends LivingEntityRenderer<LivingEntity, 
 	}
 
 	@Override
-	public MiniGolemEntityRenderState createRenderState() {
+	public @NonNull MiniGolemEntityRenderState createRenderState() {
 		return new MiniGolemEntityRenderState();
 	}
 
 	@Override
-	public Identifier getTextureLocation(MiniGolemEntityRenderState state) {
+	public @NonNull Identifier getTextureLocation(MiniGolemEntityRenderState state) {
 		return TEXTURE;
 	}
 }
