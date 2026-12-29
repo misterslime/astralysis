@@ -2,6 +2,7 @@ package io.github.misterslime.astralysis.client.entity;
 
 import io.github.misterslime.astralysis.Astralysis;
 import io.github.misterslime.astralysis.client.registry.ModEntityModelLayers;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.resources.Identifier;
@@ -23,5 +24,11 @@ public class MiniGolemEntityRenderer extends LivingEntityRenderer<LivingEntity, 
 	@Override
 	public @NonNull Identifier getTextureLocation(MiniGolemEntityRenderState state) {
 		return TEXTURE;
+	}
+
+	@Override
+	protected boolean shouldShowName(LivingEntity entity, double distanceToCameraSq) {
+		assert Minecraft.getInstance().player != null;
+		return entity.getUUID() != Minecraft.getInstance().player.getUUID();
 	}
 }
