@@ -1,6 +1,6 @@
 package io.github.misterslime.astralysis.mixin.client;
 
-import io.github.misterslime.astralysis.registry.AstralysisAttributes;
+import io.github.misterslime.astralysis.registry.ModAttributes;
 import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
@@ -27,7 +27,7 @@ public class LevelExtractorMixin {
 	public void cancelPlayerRenderingIfAstralysised(Camera camera, DeltaTracker deltaTracker, float worldPartialTicks, PlayerRenderState state, CallbackInfo ci) {
 		LocalPlayer player = this.minecraft.player;
 
-		if (player != null && player.getAttributeValue(AstralysisAttributes.ASTRALYSIS) != 0.0F) {
+		if (player != null && player.getAttributeValue(ModAttributes.ASTRALYSIS) != 0.0F) {
 			ci.cancel();
 		}
 	}

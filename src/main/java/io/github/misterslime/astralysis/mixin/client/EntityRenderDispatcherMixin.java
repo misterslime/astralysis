@@ -1,7 +1,7 @@
 package io.github.misterslime.astralysis.mixin.client;
 
 import io.github.misterslime.astralysis.mixin.WalkAnimationStateAccessor;
-import io.github.misterslime.astralysis.registry.AstralysisAttributes;
+import io.github.misterslime.astralysis.registry.ModAttributes;
 import io.github.misterslime.astralysis.registry.ModEntityTypes;
 import net.minecraft.CrashReport;
 import net.minecraft.CrashReportCategory;
@@ -39,7 +39,7 @@ public abstract class EntityRenderDispatcherMixin {
 	private <E extends Entity> void extractAstralysisPlayerEntity(E entity, float partialTicks, CallbackInfoReturnable<EntityRenderState> cir)
 	{
 		if(!(entity instanceof AbstractClientPlayer player) ||
-			player.getAttributeValue(AstralysisAttributes.ASTRALYSIS) == 0.0F)
+			player.getAttributeValue(ModAttributes.ASTRALYSIS) == 0.0F)
 			return;
 
 		Minecraft minecraft = Minecraft.getInstance();

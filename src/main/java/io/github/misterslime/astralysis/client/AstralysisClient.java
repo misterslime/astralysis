@@ -3,7 +3,7 @@ package io.github.misterslime.astralysis.client;
 import io.github.misterslime.astralysis.Astralysis;
 import io.github.misterslime.astralysis.client.entity.MiniGolemEntityRenderer;
 import io.github.misterslime.astralysis.client.registry.ModEntityModelLayers;
-import io.github.misterslime.astralysis.registry.AstralysisAttributes;
+import io.github.misterslime.astralysis.registry.ModAttributes;
 import io.github.misterslime.astralysis.registry.ModEntityTypes;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
@@ -28,7 +28,7 @@ public class AstralysisClient implements ClientModInitializer {
 		HudElementRegistry.attachElementBefore(VanillaHudElements.TITLE_AND_SUBTITLE, HUNGER_WARNING_HUD_ID, (graphics) -> {
 			Player player = Minecraft.getInstance().player;
 			if (player == null
-				|| player.getAttributeValue(AstralysisAttributes.ASTRALYSIS) == 0.0F
+				|| player.getAttributeValue(ModAttributes.ASTRALYSIS) == 0.0F
 				|| !Minecraft.getInstance().options.getCameraType().isFirstPerson()
 
 			) return;

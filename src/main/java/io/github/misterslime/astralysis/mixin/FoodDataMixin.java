@@ -1,6 +1,6 @@
 package io.github.misterslime.astralysis.mixin;
 
-import io.github.misterslime.astralysis.registry.AstralysisAttributes;
+import io.github.misterslime.astralysis.registry.ModAttributes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
@@ -30,7 +30,7 @@ public class FoodDataMixin {
 
 	@Inject(method = "tick", at = @At("HEAD"), cancellable = true)
 	private void alwaysRegen(ServerPlayer player, CallbackInfo ci) {
-		if (player.getAttributeValue(AstralysisAttributes.ASTRALYSIS) != 0.0F) {
+		if (player.getAttributeValue(ModAttributes.ASTRALYSIS) != 0.0F) {
 			astralysisRegen(player);
 			ci.cancel();
 		}

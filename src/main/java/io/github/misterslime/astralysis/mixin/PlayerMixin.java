@@ -1,6 +1,6 @@
 package io.github.misterslime.astralysis.mixin;
 
-import io.github.misterslime.astralysis.registry.AstralysisAttributes;
+import io.github.misterslime.astralysis.registry.ModAttributes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
@@ -18,21 +18,21 @@ public class PlayerMixin {
 	private void alwaysSprintIfAstralysis(CallbackInfoReturnable<Boolean> cir) {
 		Player player = (Player)(Object)this;
 
-		if (player.getAttributeValue(AstralysisAttributes.ASTRALYSIS) != 0.0F) {
+		if (player.getAttributeValue(ModAttributes.ASTRALYSIS) != 0.0F) {
 			cir.setReturnValue(true);
 		}
 	}
 
 	@Inject(method = "createAttributes", at = @At("RETURN"))
 	private static void addAstralysisAttribute(CallbackInfoReturnable<AttributeSupplier.Builder> cir) {
-		cir.getReturnValue().add(AstralysisAttributes.ASTRALYSIS);
+		cir.getReturnValue().add(ModAttributes.ASTRALYSIS);
 	}
 
 	@Inject(method = "canEat", at = @At("RETURN"), cancellable = true)
 	private void preventEatingIfAstralyzed(boolean canAlwaysEat, CallbackInfoReturnable<Boolean> cir) {
 		Player player = (Player)(Object)this;
 
-		if (player.getAttributeValue(AstralysisAttributes.ASTRALYSIS) != 0.0F) {
+		if (player.getAttributeValue(ModAttributes.ASTRALYSIS) != 0.0F) {
 			cir.setReturnValue(false);
 		}
 	}
@@ -41,7 +41,7 @@ public class PlayerMixin {
 	private void onKillEntity(ServerLevel level, LivingEntity entity, DamageSource source, CallbackInfoReturnable<Boolean> cir) {
 		Player player = (Player)(Object)this;
 
-		if (player.getAttributeValue(AstralysisAttributes.ASTRALYSIS) != 0.0F) {
+		if (player.getAttributeValue(ModAttributes.ASTRALYSIS) != 0.0F) {
 			player.getFoodData().eat(4, 0.5F);
 		}
 	}

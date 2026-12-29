@@ -8,7 +8,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.RangedAttribute;
 
-public class AstralysisAttributes {
+public class ModAttributes {
 
 	public static final Holder<Attribute> ASTRALYSIS = Registry.registerForHolder(
 		BuiltInRegistries.ATTRIBUTE,
