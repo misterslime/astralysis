@@ -28,9 +28,6 @@ public abstract class EntityRenderDispatcherMixin {
 	private Map<EntityType<?>, EntityRenderer<?, ?>> renderers;
 
 	@Shadow
-	public abstract <T extends Entity> EntityRenderer<? super T, ?> getRenderer(T entity);
-
-	@Shadow
 	protected abstract <S extends EntityRenderState> CrashReportCategory fillRendererDetails(final EntityRenderer<?, S> renderer, final CrashReport report);
 
 	// create a dummy entity of the astralysis transformation type and then move it to the exact position and rotation of the player
