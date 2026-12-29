@@ -33,8 +33,7 @@ public abstract class EntityRenderDispatcherMixin {
 	// create a dummy entity of the astralysis transformation type and then move it to the exact position and rotation of the player
 	// then get and extract its renderer
 	@Inject(method = "extractEntity", at = @At("HEAD"), cancellable = true)
-	private <E extends Entity> void extractAstralysisPlayerEntity(E entity, float partialTicks, CallbackInfoReturnable<EntityRenderState> cir)
-	{
+	private <E extends Entity> void extractAstralysisPlayerEntity(E entity, float partialTicks, CallbackInfoReturnable<EntityRenderState> cir) {
 		if(!(entity instanceof AbstractClientPlayer player) ||
 			player.getAttributeValue(ModAttributes.ASTRALYSIS) == 0.0F)
 			return;
