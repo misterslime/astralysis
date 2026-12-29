@@ -65,6 +65,9 @@ public abstract class EntityRenderDispatcherMixin {
 		dummy.yBodyRot = player.yBodyRot;
 		dummy.yBodyRotO = player.yBodyRotO;
 
+		dummy.deathTime = player.deathTime;
+		dummy.hurtTime = player.hurtTime;
+
 		((WalkAnimationStateAccessor) dummy.walkAnimation).astralysis$setSpeedOld(((WalkAnimationStateAccessor) player.walkAnimation).astralysis$getSpeedOld());
 		((WalkAnimationStateAccessor) dummy.walkAnimation).astralysis$setSpeed(((WalkAnimationStateAccessor) player.walkAnimation).astralysis$getSpeed());
 		((WalkAnimationStateAccessor) dummy.walkAnimation).astralysis$setPosition(((WalkAnimationStateAccessor) player.walkAnimation).astralysis$getPosition());
