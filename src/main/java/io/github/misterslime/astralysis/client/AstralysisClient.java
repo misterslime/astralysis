@@ -1,7 +1,7 @@
 package io.github.misterslime.astralysis.client;
 
 import io.github.misterslime.astralysis.Astralysis;
-import io.github.misterslime.astralysis.client.entity.MiniGolemEntityRenderer;
+import io.github.misterslime.astralysis.client.entity.AstralGoopBunnyEntityRenderer;
 import io.github.misterslime.astralysis.client.registry.ModEntityModelLayers;
 import io.github.misterslime.astralysis.registry.ModAttributes;
 import io.github.misterslime.astralysis.registry.ModEntityTypes;
@@ -52,6 +52,6 @@ public class AstralysisClient implements ClientModInitializer {
 
 		ModEntityModelLayers.registerModelLayers();
 
-		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntityTypes.MINI_GOLEM, MiniGolemEntityRenderer::new);
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntityTypes.ASTRAL_GOOP_BUNNY, AstralGoopBunnyEntityRenderer::new);
 	}
 }

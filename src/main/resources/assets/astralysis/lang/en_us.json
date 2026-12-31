@@ -1,3 +1,4 @@
 {
-	"gui.astralysis.hunger_warning" : "Hunt, or perish."
+	"gui.astralysis.hunger_warning" : "Hunt, or perish.",
+	"entity.astralysis.astral_goop_bunny" : "Astralysis Display Dummy"
 }

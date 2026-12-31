@@ -1,20 +1,11 @@
 package io.github.misterslime.astralysis.client.entity;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import io.github.misterslime.astralysis.Astralysis;
-import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.model.geom.PartNames;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
-import net.minecraft.util.Mth;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.HumanoidArm;
-import org.jspecify.annotations.NonNull;
 
-public class MiniGolemEntityModel extends HumanoidModel<MiniGolemEntityRenderState> {
+public class AstralGoopBunnyEntityModel extends HumanoidModel<AstralGoopBunnyEntityRenderState> {
 	private final ModelPart astralysisTransformation;
 	private final ModelPart Waist;
 	//private final ModelPart Head;
@@ -38,7 +29,7 @@ public class MiniGolemEntityModel extends HumanoidModel<MiniGolemEntityRenderSta
 	//private final ModelPart left_leg;
 	//private final ModelPart right_leg;
 
-	public MiniGolemEntityModel(ModelPart root) {
+	public AstralGoopBunnyEntityModel(ModelPart root) {
 		super(root);
 		this.astralysisTransformation = root.getChild("astralysisTransformation");
 		this.Waist = this.astralysisTransformation.getChild("Waist");

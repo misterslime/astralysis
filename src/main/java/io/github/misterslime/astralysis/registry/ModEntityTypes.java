@@ -1,6 +1,6 @@
 package io.github.misterslime.astralysis.registry;
 
-import io.github.misterslime.astralysis.entity.MiniGolemEntity;
+import io.github.misterslime.astralysis.entity.AstralGoopBunnyEntity;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -12,11 +12,11 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 
 public class ModEntityTypes {
-	public static final EntityType<MiniGolemEntity> MINI_GOLEM = register(
-		ModEntityTypeIds.MINI_GOLEM,
-		EntityType.Builder.<MiniGolemEntity>of(MiniGolemEntity::new, MobCategory.MISC)
+	public static final EntityType<AstralGoopBunnyEntity> ASTRAL_GOOP_BUNNY = register(
+		ModEntityTypeIds.ASTRAL_GOOP_BUNNY,
+		EntityType.Builder.<AstralGoopBunnyEntity>of(AstralGoopBunnyEntity::new, MobCategory.MISC)
 			.sized(0.75f, 1.75f),
-		MiniGolemEntity.createMiniGolemAttributes()
+		AstralGoopBunnyEntity.createMiniGolemAttributes()
 	);
 
 	private static <T extends Entity> EntityType<T> register(ResourceKey<EntityType<?>> key, EntityType.Builder<T> builder) {

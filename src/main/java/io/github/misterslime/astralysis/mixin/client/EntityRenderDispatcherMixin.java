@@ -44,7 +44,7 @@ public abstract class EntityRenderDispatcherMixin {
 		if (minecraft.level == null)
 			return;
 
-		LivingEntity dummy = ModEntityTypes.MINI_GOLEM.create(minecraft.level, EntitySpawnReason.SPAWNER);
+		LivingEntity dummy = ModEntityTypes.ASTRAL_GOOP_BUNNY.create(minecraft.level, EntitySpawnReason.SPAWNER);
 
 		if(dummy == null)
 			return;
@@ -79,7 +79,7 @@ public abstract class EntityRenderDispatcherMixin {
 
 		if (player.isSleeping() && player.getSleepingPos().isPresent())
 			dummy.startSleeping(player.getSleepingPos().get());
-		
+
 		((SwingStateAccessor)(((LivingEntityAccessor) dummy).astralysis$getSwingState())).astralysis$setCurrentSwing(player.getCurrentSwing());
 		((SwingStateAccessor)(((LivingEntityAccessor) dummy).astralysis$getSwingState())).astralysis$setTicks(((SwingStateAccessor)(((LivingEntityAccessor) player).astralysis$getSwingState())).astralysis$getTicks());
 		((SwingStateAccessor)(((LivingEntityAccessor) dummy).astralysis$getSwingState())).astralysis$setOldAnimation(((SwingStateAccessor)(((LivingEntityAccessor) player).astralysis$getSwingState())).astralysis$getOldAnimation());
@@ -90,7 +90,7 @@ public abstract class EntityRenderDispatcherMixin {
 		((WalkAnimationStateAccessor) dummy.walkAnimation).astralysis$setPosition(((WalkAnimationStateAccessor) player.walkAnimation).astralysis$getPosition());
 		((WalkAnimationStateAccessor) dummy.walkAnimation).astralysis$setPositionScale(((WalkAnimationStateAccessor) player.walkAnimation).astralysis$getPositionScale());
 
-		EntityRenderer<LivingEntity, EntityRenderState> renderer = (EntityRenderer<LivingEntity, EntityRenderState>)this.renderers.get(ModEntityTypes.MINI_GOLEM);
+		EntityRenderer<LivingEntity, EntityRenderState> renderer = (EntityRenderer<LivingEntity, EntityRenderState>)this.renderers.get(ModEntityTypes.ASTRAL_GOOP_BUNNY);
 
 		try {
 			EntityRenderState renderState = renderer.createRenderState();

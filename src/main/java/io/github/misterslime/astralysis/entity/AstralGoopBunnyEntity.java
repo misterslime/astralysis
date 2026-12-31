@@ -14,12 +14,12 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 
-public class MiniGolemEntity extends PathfinderMob  {
-	public MiniGolemEntity(Level world) {
-		this(ModEntityTypes.MINI_GOLEM, world);
+public class AstralGoopBunnyEntity extends PathfinderMob  {
+	public AstralGoopBunnyEntity(Level world) {
+		this(ModEntityTypes.ASTRAL_GOOP_BUNNY, world);
 	}
 
-	public MiniGolemEntity(EntityType<? extends MiniGolemEntity> entityType, Level world) {
+	public AstralGoopBunnyEntity(EntityType<? extends AstralGoopBunnyEntity> entityType, Level world) {
 		super(entityType, world);
 	}
 
