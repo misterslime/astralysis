@@ -1,10 +1,13 @@
 package io.github.misterslime.astralysis.client.entity;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.misterslime.astralysis.Astralysis;
 import io.github.misterslime.astralysis.client.registry.ModEntityModelLayers;
 import io.github.misterslime.astralysis.entity.AstralGoopBunnyEntity;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.NonNull;
 
@@ -30,4 +33,14 @@ public class AstralGoopBunnyEntityRenderer extends HumanoidMobRenderer<AstralGoo
 		assert Minecraft.getInstance().player != null;
 		return entity.getUUID() != Minecraft.getInstance().player.getUUID();
 	}*/
+
+	@Override
+	public void submit(AstralGoopBunnyEntityRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera) {
+
+		// HELP ME
+		poseStack.scale(-1.0F, 1.0F, -1.0F);
+		super.submit(state, poseStack, submitNodeCollector, camera);
+
+		//poseStack.translate(0, 5, 0);
+	}
 }
