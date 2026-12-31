@@ -1,4 +1,7 @@
 {
 	"gui.astralysis.hunger_warning" : "Hunt, or perish.",
-	"entity.astralysis.astral_goop_bunny" : "Astralysis Display Dummy"
+	"entity.astralysis.astral_goop_bunny" : "Astralysis Display Dummy",
+
+	"effect.astralysis.astralysis" : "Astralysis",
+	"effect.astralysis.astralysis.description" : "You have transformed into hungry goop!"
 }
