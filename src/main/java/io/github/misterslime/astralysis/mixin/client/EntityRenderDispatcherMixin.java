@@ -1,5 +1,7 @@
 package io.github.misterslime.astralysis.mixin.client;
 
+import io.github.misterslime.astralysis.mixin.LivingEntityAccessor;
+import io.github.misterslime.astralysis.mixin.SwingStateAccessor;
 import io.github.misterslime.astralysis.mixin.WalkAnimationStateAccessor;
 import io.github.misterslime.astralysis.registry.ModAttributes;
 import io.github.misterslime.astralysis.registry.ModEntityTypes;
@@ -53,6 +55,9 @@ public abstract class EntityRenderDispatcherMixin {
 		UUID oldUuid = dummy.getUUID();
 
 		dummy.setUUID(player.getUUID());
+
+		dummy.tickCount = player.tickCount;
+
 		dummy.snapTo(player.getX(), player.getY(), player.getZ(), player.getYRot(), player.getXRot());
 		dummy.xOld = player.xOld;
 		dummy.yOld = player.yOld;
@@ -67,14 +72,18 @@ public abstract class EntityRenderDispatcherMixin {
 		dummy.deathTime = player.deathTime;
 		dummy.hurtTime = player.hurtTime;
 
+		dummy.setPose(player.getPose());
 		dummy.setCustomName(player.getDisplayName());
-
+		dummy.setSprinting(player.isSprinting());
 		dummy.setInvisible(player.isInvisible());
 
-		if (player.isSleeping() && player.getSleepingPos().isPresent()) {
-			//dummy.setSleepingPos(player.getSleepingPos().get());
+		if (player.isSleeping() && player.getSleepingPos().isPresent())
 			dummy.startSleeping(player.getSleepingPos().get());
-		}
+		
+		((SwingStateAccessor)(((LivingEntityAccessor) dummy).astralysis$getSwingState())).astralysis$setCurrentSwing(player.getCurrentSwing());
+		((SwingStateAccessor)(((LivingEntityAccessor) dummy).astralysis$getSwingState())).astralysis$setTicks(((SwingStateAccessor)(((LivingEntityAccessor) player).astralysis$getSwingState())).astralysis$getTicks());
+		((SwingStateAccessor)(((LivingEntityAccessor) dummy).astralysis$getSwingState())).astralysis$setOldAnimation(((SwingStateAccessor)(((LivingEntityAccessor) player).astralysis$getSwingState())).astralysis$getOldAnimation());
+		((SwingStateAccessor)(((LivingEntityAccessor) dummy).astralysis$getSwingState())).astralysis$setAnimation(((SwingStateAccessor)(((LivingEntityAccessor) player).astralysis$getSwingState())).astralysis$getAnimation());
 
 		((WalkAnimationStateAccessor) dummy.walkAnimation).astralysis$setSpeedOld(((WalkAnimationStateAccessor) player.walkAnimation).astralysis$getSpeedOld());
 		((WalkAnimationStateAccessor) dummy.walkAnimation).astralysis$setSpeed(((WalkAnimationStateAccessor) player.walkAnimation).astralysis$getSpeed());

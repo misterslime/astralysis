@@ -2,14 +2,16 @@ package io.github.misterslime.astralysis.client.entity;
 
 import io.github.misterslime.astralysis.Astralysis;
 import io.github.misterslime.astralysis.client.registry.ModEntityModelLayers;
+import io.github.misterslime.astralysis.entity.MiniGolemEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
 import org.jspecify.annotations.NonNull;
 
-public class MiniGolemEntityRenderer extends LivingEntityRenderer<LivingEntity, MiniGolemEntityRenderState, MiniGolemEntityModel> {
+public class MiniGolemEntityRenderer extends HumanoidMobRenderer<MiniGolemEntity, MiniGolemEntityRenderState, MiniGolemEntityModel> {
 	private static final Identifier TEXTURE =  Identifier.fromNamespaceAndPath(Astralysis.ID, "textures/entity/mini_golem.png");
 
 	public MiniGolemEntityRenderer(EntityRendererProvider.Context context) {
@@ -26,9 +28,9 @@ public class MiniGolemEntityRenderer extends LivingEntityRenderer<LivingEntity, 
 		return TEXTURE;
 	}
 
-	@Override
+	/*@Override
 	protected boolean shouldShowName(LivingEntity entity, double distanceToCameraSq) {
 		assert Minecraft.getInstance().player != null;
 		return entity.getUUID() != Minecraft.getInstance().player.getUUID();
-	}
+	}*/
 }
