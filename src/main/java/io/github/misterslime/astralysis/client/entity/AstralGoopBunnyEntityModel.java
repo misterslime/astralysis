@@ -1,9 +1,11 @@
 package io.github.misterslime.astralysis.client.entity;
 
+import net.minecraft.client.model.AnimationUtils;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
+import org.jspecify.annotations.NonNull;
 
 public class AstralGoopBunnyEntityModel extends HumanoidModel<AstralGoopBunnyEntityRenderState> {
 	private final ModelPart astralysisTransformation;
@@ -229,51 +231,12 @@ public class AstralGoopBunnyEntityModel extends HumanoidModel<AstralGoopBunnyEnt
 		Right_Leg.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
 	}*/
 
-	/*@Override
-	public void setupAnim(@NonNull MiniGolemEntityRenderState state) {
+	@Override
+	public void setupAnim(@NonNull AstralGoopBunnyEntityRenderState state) {
 		super.setupAnim(state);
-
-
-		this.Head.xRot = state.xRot * -Mth.DEG_TO_RAD;
-		this.Head.yRot = state.yRot * Mth.DEG_TO_RAD;
-		float animationPos = state.walkAnimationPos;
-		float animationSpeed = state.walkAnimationSpeed;
-		this.rightArm.xRot = Mth.cos(animationPos * 0.6662F + (float) Math.PI) * 2.0F * animationSpeed * 0.5F / state.speedValue;
-		this.leftArm.xRot = Mth.cos(animationPos * 0.6662F) * 2.0F * animationSpeed * 0.5F / state.speedValue;
-		this.right_leg.xRot = Mth.cos(animationPos * 0.6662F) * 1.4F * animationSpeed / state.speedValue;
-		this.left_leg.xRot = Mth.cos(animationPos * 0.6662F + (float) Math.PI) * 1.4F * animationSpeed / state.speedValue;
-
-		HumanoidArm prioritizeArm;
-		if (state.isUsingItem) {
-			prioritizeArm = state.useItemHand.asArm(state.mainArm);
-		} else {
-			HumanoidArm offHandArm = InteractionHand.OFF_HAND.asArm(state.mainArm);
-			prioritizeArm = state.getArmPose(offHandArm).isTwoHanded() ? state.mainArm : offHandArm;
-		}
-
-		if (prioritizeArm == HumanoidArm.RIGHT) {
-			this.poseRightArm(state);
-			if (!state.rightArmPose.affectsOffhandPose()) {
-				this.poseLeftArm(state);
-			}
-		} else {
-			this.poseLeftArm(state);
-			if (!state.leftArmPose.affectsOffhandPose()) {
-				this.poseRightArm(state);
-			}
-		}
-
-		if (state.isCrouching) {
-			this.body.xRot = 0.5F;
-			this.rightArm.xRot += 0.4F;
-			this.leftArm.xRot += 0.4F;
-			this.right_leg.z += 4.0F;
-			this.left_leg.z += 4.0F;
-			this.Head.y += 4.2F;
-			this.body.y += 3.2F;
-			this.leftArm.y += 3.2F;
-			this.rightArm.y += 3.2F;
-		}
-
-	}*/
+		
+		AnimationUtils.bobModelPart(this.Left, state.ageInTicks, 0.5F);
+		AnimationUtils.bobModelPart(this.Right, state.ageInTicks, -0.5F);
+		AnimationUtils.bobModelPart(this.Tail, state.ageInTicks, 2.0F);
+	}
 }
