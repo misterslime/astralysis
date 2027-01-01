@@ -27,12 +27,17 @@ public class PlayerMixin implements AstralysisablePlayer {
 	private int astralysisTextureID = 0;
 
 	//every Astralysis attribute needs a value and a path
-	public record AttributeData(double value, String path) {}
+	public record AttributeData(double value, String path, AttributeModifier.Operation operation) {}
 
-	private final AttributeData ASTRALYSIS_ATTRIBUTE = new AttributeData(1.0, "effect.astralysis.transform");
-	private final AttributeData ATTACK_DAMAGE_ATTRIBUTE = new AttributeData(5.0, "effect.astralysis.strength");
-	private final AttributeData ARMOR_ATTRIBUTE = new AttributeData(10.0, "effect.astralysis.armor");
-	private final AttributeData TOUGHNESS_ATTRIBUTE = new AttributeData(3.0, "effect.astralysis.toughness");
+	private final AttributeData ASTRALYSIS_ATTRIBUTE = new AttributeData(1.0, "effect.astralysis.transform", AttributeModifier.Operation.ADD_VALUE);
+	private final AttributeData ATTACK_DAMAGE_ATTRIBUTE = new AttributeData(5.0, "effect.astralysis.strength", AttributeModifier.Operation.ADD_VALUE);
+	private final AttributeData ATTACK_SPEED_ATTRIBUTE = new AttributeData(-2.4, "effect.astralysis.attack_speed", AttributeModifier.Operation.ADD_VALUE);
+	private final AttributeData ARMOR_ATTRIBUTE = new AttributeData(10.0, "effect.astralysis.armor", AttributeModifier.Operation.ADD_VALUE);
+	private final AttributeData TOUGHNESS_ATTRIBUTE = new AttributeData(3.0, "effect.astralysis.toughness", AttributeModifier.Operation.ADD_VALUE);
+	private final AttributeData SCALE_ATTRIBUTE = new AttributeData(0.25, "effect.astralysis.scale", AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+	private final AttributeData SAFE_FALL_DISTANCE_ATTRIBUTE = new AttributeData(10, "effect.astralysis.safe_fall_distance", AttributeModifier.Operation.ADD_VALUE);
+	private final AttributeData FALL_DAMAGE_MULT_ATTRIBUTE = new AttributeData(-0.9, "effect.astralysis.fall_resistance", AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+	private final AttributeData OXYGEN_ATTRIBUTE = new AttributeData(1024, "effect.astralysis.oxygen", AttributeModifier.Operation.ADD_VALUE);
 
 	private Map<AttributeInstance, AttributeData> getAttributes() {
 		Player player = (Player)(Object)this;
@@ -40,8 +45,13 @@ public class PlayerMixin implements AstralysisablePlayer {
 		return Map.of(
 			player.getAttribute(ModAttributes.ASTRALYSIS),ASTRALYSIS_ATTRIBUTE,
 			player.getAttribute(Attributes.ATTACK_DAMAGE),ATTACK_DAMAGE_ATTRIBUTE,
+			player.getAttribute(Attributes.ATTACK_SPEED),ATTACK_SPEED_ATTRIBUTE,
 			player.getAttribute(Attributes.ARMOR),ARMOR_ATTRIBUTE,
-			player.getAttribute(Attributes.ARMOR_TOUGHNESS),TOUGHNESS_ATTRIBUTE
+			player.getAttribute(Attributes.ARMOR_TOUGHNESS),TOUGHNESS_ATTRIBUTE,
+			player.getAttribute(Attributes.SCALE),SCALE_ATTRIBUTE,
+			player.getAttribute(Attributes.SAFE_FALL_DISTANCE),SAFE_FALL_DISTANCE_ATTRIBUTE,
+			player.getAttribute(Attributes.FALL_DAMAGE_MULTIPLIER),FALL_DAMAGE_MULT_ATTRIBUTE,
+			player.getAttribute(Attributes.OXYGEN_BONUS),OXYGEN_ATTRIBUTE
 		);
 	}
 
@@ -69,7 +79,7 @@ public class PlayerMixin implements AstralysisablePlayer {
 				new AttributeModifier(
 					Identifier.withDefaultNamespace(attributes.get(attribute).path()),
 					attributes.get(attribute).value(),
-					AttributeModifier.Operation.ADD_VALUE
+					attributes.get(attribute).operation()
 				);
 
 			if (!attribute.hasModifier(Identifier.withDefaultNamespace(attributes.get(attribute).path()))) {
