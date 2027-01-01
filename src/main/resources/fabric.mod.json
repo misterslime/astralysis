@@ -33,6 +33,9 @@
 		],
 		"client": [
 			"io.github.misterslime.astralysis.client.AstralysisClient"
+		],
+		"fabric-datagen": [
+			"io.github.misterslime.astralysis.datagen.AstralysisDatagen"
 		]
 	}
 }

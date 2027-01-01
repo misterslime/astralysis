@@ -4,5 +4,15 @@
 	"entity.astralysis.astral_goop_bunny" : "Astralysis Display Dummy",
 
 	"effect.astralysis.astralysis" : "Astralysis",
-	"effect.astralysis.astralysis.description" : "You have transformed into hungry goop!"
+	"effect.astralysis.astralysis.description" : "You have transformed into hungry goop!",
+
+	"item.astralysis.astralysis_larvae" : "Astralysis Larvae",
+	"item.astralysis.astralysis_cure" : "Astralysis Cure",
+	"item.astralysis.cure_dart" : "Cure Dart",
+	"item.astralysis.beast_charm" : "Beast Charm",
+
+	"lore.astralysis.astralysis_larvae" : "An item that can be eaten to change your form. Different larvae offer different colorations",
+	"lore.astralysis.astralysis_cure" : "An item that can be eaten to return to a more natural form.",
+	"lore.astralysis.cure_dart" : "A dart that can be thrown. It has the power to cure the astralysized.",
+	"lore.astralysis.beast_charm" : "An item that can be held by the astralysized to keep their hunger in check."
 }

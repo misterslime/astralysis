@@ -1,0 +1,9 @@
+// 26.4.1	-999999999-01-01T00:00:00	Astralysis/Model Definitions
+3bb47717c4cc98126548052ba27b7dbc5b0d76de assets/astralysis/items/astralysis_cure.json
+e9d92b5c7035ebe1a53c38bacaaae258e1978f85 assets/astralysis/items/astralysis_larvae.json
+e40bdfd02b0c7c33927fb62535bd863bd6b1a0e4 assets/astralysis/items/beast_charm.json
+6259dadfddb36f1f61693e29dae81fd724a758c9 assets/astralysis/items/cure_dart.json
+2f1666703ee6cfc26e24502de798902eb1bc5c18 assets/astralysis/models/item/astralysis_cure.json
+2eb01aa764bd1c862aab1638079bc1a7e83c966b assets/astralysis/models/item/astralysis_larvae.json
+b4aa9dca61a712f4a5cf94e116992bcb0b0e8928 assets/astralysis/models/item/beast_charm.json
+2ec489d3f0e9fd81c12fe81e3df08400d390eee0 assets/astralysis/models/item/cure_dart.json

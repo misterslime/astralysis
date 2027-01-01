@@ -21,6 +21,12 @@ repositories {
 	}
 }
 
+fabricApi {
+	configureDataGeneration() {
+		client = true
+	}
+}
+
 dependencies {
 	minecraft(libs.minecraft)
 	api(libs.bundles.fabric)
