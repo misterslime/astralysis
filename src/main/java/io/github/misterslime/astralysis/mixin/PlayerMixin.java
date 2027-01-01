@@ -26,6 +26,11 @@ public class PlayerMixin implements AstralysisablePlayer {
 	//an easily settable value to determine the goop colors
 	private int astralysisTextureID = 0;
 
+	//stores ticks spent holding a mister beast burger
+	private int burgerTicks = 0;
+	//ticks until the burger will feed the player
+	private final int BURGER_TICKS_UNTIL_FED = 100;
+
 	//every Astralysis attribute needs a value and a path
 	public record AttributeData(double value, String path, AttributeModifier.Operation operation) {}
 
@@ -116,6 +121,18 @@ public class PlayerMixin implements AstralysisablePlayer {
 		//like... poof!
 		if (valueChanged) {
 			//if we wanna do any of that, we can do that here
+		}
+	}
+
+	//code for when the beast burger tries to feed the player
+	@Override
+	public void chargeBeastBurger() {
+		if(++burgerTicks >= BURGER_TICKS_UNTIL_FED) {
+			burgerTicks = burgerTicks % BURGER_TICKS_UNTIL_FED;
+			Player player = (Player)(Object)this;
+
+			player.getFoodData().setFoodLevel(player.getFoodData().getFoodLevel() + 1);
+			player.getFoodData().setSaturation(player.getFoodData().getSaturationLevel() + 1);
 		}
 	}
 

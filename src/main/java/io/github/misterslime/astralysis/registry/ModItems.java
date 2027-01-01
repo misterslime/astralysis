@@ -2,6 +2,7 @@ package io.github.misterslime.astralysis.registry;
 
 import io.github.misterslime.astralysis.Astralysis;
 import io.github.misterslime.astralysis.items.LarvaeItem;
+import io.github.misterslime.astralysis.items.MisterBeastBurgerItem;
 import io.github.misterslime.astralysis.items.SelfCureItem;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.core.Registry;
@@ -32,7 +33,7 @@ public class ModItems {
 		));
 	//we can make more larvae as needed, if we add more textures
 
-	//default larvae for the default goop texture
+	//non-larvae items
 	public static SelfCureItem ASTRALYSIS_CURE = register("astralysis_cure", SelfCureItem::new,
 		new SelfCureItem.Properties().food(
 			new FoodProperties.Builder()
@@ -42,6 +43,8 @@ public class ModItems {
 			Consumable.builder()
 				.consumeSeconds(2.4F).build()
 		));
+	public static MisterBeastBurgerItem MISTER_BEAST_BURGER = register("beast_charm", MisterBeastBurgerItem::new, new MisterBeastBurgerItem.Properties());
+
 
 	public static <T extends Item> T register(String name, Function<Item.Properties, T> itemFactory, Item.Properties settings) {
 		// Create the item key.
@@ -64,8 +67,9 @@ public class ModItems {
 		.title(Component.translatable("creativeTab.astralysis"))
 		.displayItems((params, output) -> {
 			output.accept(ASTRALYSIS_LARVAE);
-			output.accept(ASTRALYSIS_CURE);
 
+			output.accept(ASTRALYSIS_CURE);
+			output.accept(MISTER_BEAST_BURGER);
 		})
 		.build();
 
