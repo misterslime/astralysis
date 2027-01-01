@@ -1,6 +1,7 @@
 package io.github.misterslime.astralysis.registry;
 
 import io.github.misterslime.astralysis.entity.AstralGoopBunnyEntity;
+import io.github.misterslime.astralysis.entity.CureDart;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -18,6 +19,25 @@ public class ModEntityTypes {
 			.sized(0.75f, 1.75f),
 		AstralGoopBunnyEntity.createMiniGolemAttributes()
 	);
+
+	//putting this off for now, idk what to do about line 27 in this folder
+
+	/*
+	public static final EntityType<CureDart> CURE_DART = register(
+		ModEntityTypeIds.CURE_DART,
+		EntityType.Builder.<CureDart>of(
+			CureDart::new, //smth's up with this
+			MobCategory.MISC)
+				.noLootTable()
+				.sized(0.5F, 0.5F)
+				.eyeHeight(0.13F)
+				.clientTrackingRange(4)
+				.updateInterval(20),
+		EntityType.Builder<T> builder //make this but for real
+	);
+
+	 */
+
 
 	private static <T extends Entity> EntityType<T> register(ResourceKey<EntityType<?>> key, EntityType.Builder<T> builder) {
 		return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, builder.build(key));

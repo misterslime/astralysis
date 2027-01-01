@@ -1,6 +1,7 @@
 package io.github.misterslime.astralysis.registry;
 
 import io.github.misterslime.astralysis.Astralysis;
+import io.github.misterslime.astralysis.items.CureDartItem;
 import io.github.misterslime.astralysis.items.LarvaeItem;
 import io.github.misterslime.astralysis.items.MisterBeastBurgerItem;
 import io.github.misterslime.astralysis.items.SelfCureItem;
@@ -43,6 +44,7 @@ public class ModItems {
 			Consumable.builder()
 				.consumeSeconds(2.4F).build()
 		));
+	public static CureDartItem CURE_DART = register("cure_dart", CureDartItem::new, new CureDartItem.Properties());
 	public static MisterBeastBurgerItem MISTER_BEAST_BURGER = register("beast_charm", MisterBeastBurgerItem::new, new MisterBeastBurgerItem.Properties());
 
 
@@ -69,6 +71,7 @@ public class ModItems {
 			output.accept(ASTRALYSIS_LARVAE);
 
 			output.accept(ASTRALYSIS_CURE);
+			output.accept(CURE_DART);
 			output.accept(MISTER_BEAST_BURGER);
 		})
 		.build();
