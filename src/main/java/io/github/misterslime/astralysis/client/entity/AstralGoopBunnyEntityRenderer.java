@@ -38,7 +38,7 @@ public class AstralGoopBunnyEntityRenderer extends HumanoidMobRenderer<AstralGoo
 	public void submit(AstralGoopBunnyEntityRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera) {
 
 		// HELP ME
-		poseStack.scale(-1.0F, 1.0F, -1.0F);
+		//poseStack.scale(-1.0F, 1.0F, -1.0F);
 		super.submit(state, poseStack, submitNodeCollector, camera);
 
 		//poseStack.translate(0, 5, 0);
